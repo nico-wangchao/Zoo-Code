@@ -116,7 +116,12 @@ still returns no tool. The next build allows calls to these names only if they
 are still in scope. The default build omits an out-of-scope name from `tools`. A
 build with `includeAllToolsWithRestrictions` can keep its definition in `tools`,
 but leaves it out of `allowedFunctionNames`. `docs/architecture/tla/McpLoadScope.tla`
-models these rules. `mcp_load` is declared
+checks that a load attaches and returns only tools in the scope of the newest
+build, that a cancellation stops the attach and the return, and that a gated
+load with no cancellation returns its matches. The model does not track the save
+result or the declarations in `tools`.
+
+`mcp_load` is declared
 only when the gate is on and the effective tool policy allows it. `disabledTools`
 can disable it. The default build then omits it from `tools`. A build with
 `includeAllToolsWithRestrictions` keeps the definition, but leaves `mcp_load` out
